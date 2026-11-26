@@ -85,6 +85,7 @@
 #  define MONKEY_SCREEN_DEV "/dev/fb0"
 #  define MONKEY_SCREEN_GETVIDEOINFO FBIOGET_VIDEOINFO
 #elif defined(CONFIG_LCD)
+#  include <nuttx/lcd/lcd_dev.h>
 #  define MONKEY_SCREEN_DEV "/dev/lcd0"
 #  define MONKEY_SCREEN_GETVIDEOINFO LCDDEVIO_GETVIDEOINFO
 #endif
