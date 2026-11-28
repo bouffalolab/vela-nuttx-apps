@@ -465,6 +465,7 @@ static uint8_t dhcpc_parsemsg(FAR struct dhcpc_state_s *pdhcpc, int buflen,
  * Name: dhcpc_run
  ****************************************************************************/
 
+#ifndef CONFIG_DISABLE_PTHREAD
 static void *dhcpc_run(void *args)
 {
   FAR struct dhcpc_state_s *pdhcpc = (FAR struct dhcpc_state_s *)args;
@@ -511,6 +512,7 @@ static void *dhcpc_run(void *args)
 
   return NULL;
 }
+#endif
 
 /****************************************************************************
  * Public Functions
@@ -647,15 +649,18 @@ void dhcpc_close(FAR void *handle)
 void dhcpc_cancel(FAR void *handle)
 {
   struct dhcpc_state_s *pdhcpc = (struct dhcpc_state_s *)handle;
+#ifndef CONFIG_DISABLE_PTHREAD
 #ifndef CONFIG_DISABLE_SIGNALS
   sighandler_t old;
 #endif
   int ret;
+#endif
 
   if (pdhcpc)
     {
       pdhcpc->cancel = true;
 
+#ifndef CONFIG_DISABLE_PTHREAD
       if (pdhcpc->thread)
         {
 #ifdef CONFIG_DISABLE_SIGNALS
@@ -685,6 +690,7 @@ void dhcpc_cancel(FAR void *handle)
           signal(SIGQUIT, old);
 #endif
         }
+#endif
     }
 }
 
@@ -939,6 +945,7 @@ int dhcpc_request(FAR void *handle, FAR struct dhcpc_state *presult)
  * Name: dhcpc_request_async
  ****************************************************************************/
 
+#ifndef CONFIG_DISABLE_PTHREAD
 int dhcpc_request_async(FAR void *handle, dhcpc_callback_t callback)
 {
   FAR struct dhcpc_state_s *pdhcpc = (FAR struct dhcpc_state_s *)handle;
@@ -969,3 +976,4 @@ int dhcpc_request_async(FAR void *handle, dhcpc_callback_t callback)
 
   return OK;
 }
+#endif

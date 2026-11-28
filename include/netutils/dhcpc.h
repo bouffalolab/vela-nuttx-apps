@@ -42,6 +42,8 @@
  * Included Files
  ****************************************************************************/
 
+#include <nuttx/config.h>
+
 #include <stdint.h>
 #include <netinet/in.h>
 
@@ -115,6 +117,7 @@ FAR void *dhcpc_open(FAR const char *interface,
 
 int  dhcpc_request(FAR void *handle, FAR struct dhcpc_state *presult);
 
+#ifndef CONFIG_DISABLE_PTHREAD
 /**
  * @brief
  *   Start the DHCP request process asynchronously.
@@ -122,6 +125,8 @@ int  dhcpc_request(FAR void *handle, FAR struct dhcpc_state *presult);
  *   This function initiates the DHCP negotiation in a new background
  *   thread, returning immediately without blocking. The result of the
  *   negotiation will be delivered via the provided callback function.
+ *   It needs pthread support and is not available with
+ *   CONFIG_DISABLE_PTHREAD.
  *
  * @param handle   The DHCP client session handle, previously created by
  *   dhcpc_open().
@@ -135,6 +140,7 @@ int  dhcpc_request(FAR void *handle, FAR struct dhcpc_state *presult);
  */
 
 int  dhcpc_request_async(FAR void *handle, dhcpc_callback_t callback);
+#endif
 
 /**
  * @brief
