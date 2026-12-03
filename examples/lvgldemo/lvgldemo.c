@@ -26,8 +26,16 @@
 #include <unistd.h>
 #include <sys/boardctl.h>
 
+#include <stdio.h>
+#include <string.h>
+
 #include <lvgl/lvgl.h>
 #include <lvgl/demos/lv_demos.h>
+
+#if defined(CONFIG_LV_BUILD_EXAMPLES) && defined(CONFIG_LV_USE_GESTURE_RECOGNITION)
+#  include <lvgl/examples/lv_examples.h>
+#  define LVGLDEMO_GESTURES
+#endif
 #ifdef CONFIG_LV_USE_NUTTX_LIBUV
 #include <uv.h>
 #endif
@@ -151,9 +159,22 @@ int main(int argc, FAR char *argv[])
       return 1;
     }
 
+#ifdef LVGLDEMO_GESTURES
+  /* The LVGL gestures example: pinch, rotate and two-finger swipe */
+
+  if (argc == 2 && strcmp(argv[1], "gestures") == 0)
+    {
+      lv_example_gestures();
+    }
+  else if (!lv_demos_create(&argv[1], argc - 1))
+#else
   if (!lv_demos_create(&argv[1], argc - 1))
+#endif
     {
       lv_demos_show_help();
+#ifdef LVGLDEMO_GESTURES
+      printf("\n  gestures\n");
+#endif
 
       /* we can add custom demos here */
 
