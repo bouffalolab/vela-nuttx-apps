@@ -205,5 +205,10 @@ if(CONFIG_GRAPHICS_LVGL)
     PROPERTY NUTTX_INCLUDE_DIRECTORIES ${CMAKE_CURRENT_LIST_DIR}
              ${CMAKE_CURRENT_LIST_DIR}/lvgl)
 
-  add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/lvgl/tests/cmake_nuttx)
+  # The unit tests are in the openvela LVGL tree only, not in the official
+  # one
+
+  if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/lvgl/tests/cmake_nuttx/CMakeLists.txt)
+    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/lvgl/tests/cmake_nuttx)
+  endif()
 endif()
