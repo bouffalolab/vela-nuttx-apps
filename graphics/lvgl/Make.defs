@@ -31,6 +31,14 @@ CXXFLAGS += ${INCDIR_PREFIX}$(APPDIR)/graphics/lvgl
 CFLAGS += ${INCDIR_PREFIX}$(APPDIR)/graphics/lvgl/lvgl
 CXXFLAGS += ${INCDIR_PREFIX}$(APPDIR)/graphics/lvgl/lvgl
 
+# LVGL 9.6 keeps its public headers in include/, the default
+# LV_PROFILER_INCLUDE "lvgl/debugging/..." is found from there.
+
+ifneq ($(wildcard $(APPDIR)/graphics/lvgl/lvgl/include),)
+CFLAGS += ${INCDIR_PREFIX}$(APPDIR)/graphics/lvgl/lvgl/include
+CXXFLAGS += ${INCDIR_PREFIX}$(APPDIR)/graphics/lvgl/lvgl/include
+endif
+
 -include $(APPDIR)/graphics/lvgl/lvgl/tests/Make.defs
 
 endif

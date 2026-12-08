@@ -205,6 +205,15 @@ if(CONFIG_GRAPHICS_LVGL)
     PROPERTY NUTTX_INCLUDE_DIRECTORIES ${CMAKE_CURRENT_LIST_DIR}
              ${CMAKE_CURRENT_LIST_DIR}/lvgl)
 
+  # LVGL 9.6 keeps its public headers in include/, the default
+  # LV_PROFILER_INCLUDE "lvgl/debugging/..." is found from there
+  if(EXISTS ${CMAKE_CURRENT_LIST_DIR}/lvgl/include)
+    set_property(
+      TARGET nuttx
+      APPEND
+      PROPERTY NUTTX_INCLUDE_DIRECTORIES ${CMAKE_CURRENT_LIST_DIR}/lvgl/include)
+  endif()
+
   # The unit tests are in the openvela LVGL tree only, not in the official
   # one
 
